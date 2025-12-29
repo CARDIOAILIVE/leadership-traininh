@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardio AI Leadership Training | Interactive Program</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cardio-red: #E31E24;
+            --cardio-crimson: #C41E3A;
+            --cardio-blue: #0066CC;
+            --cardio-teal: #00A3A3;
+            --primary-blue: #0066CC;
+            --accent-cyan: #00A3A3;
+            --accent-orange: #E31E24;
+            --deep-navy: #003366;
+            --light-gray: #F5F7FA;
+            --medium-gray: #E1E8ED;
+            --text-dark: #1A1A2E;
+            --text-medium: #4A5568;
+            --success-green: #10B981;
+            --warning-yellow: #F59E0B;
+            --card-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            --hover-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #003366 0%, #0066CC 50%, #00A3A3 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border-bottom: 3px solid var(--cardio-teal);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            letter-spacing: -0.02em;
+        }
+
+        .logo-svg {
+            width: 50px;
+            height: 50px;
+        }
+
+        .logo-text {
+            display: flex;
+            align-items: baseline;
+            gap: 0.2rem;
+        }
+
+        .logo-accent {
+            color: var(--cardio-blue);
+        }
+
+        .progress-bar {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 3rem;
+            height: 8px;
+            background: var(--medium-gray);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--cardio-teal), var(--cardio-red));
+            width: 0%;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 10px;
+        }
+
+        .progress-text {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .hero {
+            background: white;
+            border-radius: 24px;
+            padding: 4rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--card-shadow);
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 163, 163, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(30%, -30%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--deep-navy);
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            color: var(--text-medium);
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--light-gray);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            background: linear-gradient(135deg, var(--cardio-teal), var(--cardio-blue));
+            color: white;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--cardio-red);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .stat-card:hover .stat-number {
+            color: white;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--text-medium);
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        .stat-card:hover .stat-label {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .module {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--cardio-teal);
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .module:nth-child(1) { animation-delay: 0.1s; }
+        .module:nth-child(2) { animation-delay: 0.2s; }
+        .module:nth-child(3) { animation-delay: 0.3s; }
+        .module:nth-child(4) { animation-delay: 0.4s; }
+        .module:nth-child(5) { animation-delay: 0.5s; }
+
+        .module:hover {
+            box-shadow: var(--hover-shadow);
+            transform: translateY(-5px);
+        }
+
+        .module-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .module-title-section {
+            flex: 1;
+        }
+
+        .module-number {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--cardio-teal);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+
+        .module-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--deep-navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .module-duration {
+            font-size: 0.95rem;
+            color: var(--text-medium);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .module-toggle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            transition: all 0.3s ease;
+        }
+
+        .module-toggle:hover {
+            background: var(--cardio-teal);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .module-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .module-content.active {
+            max-height: 5000px;
+        }
+
+        .section {
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-icon {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, var(--cardio-teal), var(--cardio-blue));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .content-block {
+            background: var(--light-gray);
+            padding: 2rem;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+        }
+
+        .content-block h4 {
+            font-size: 1.2rem;
+            color: var(--deep-navy);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .content-block p {
+            color: var(--text-medium);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .key-points {
+            list-style: none;
+            padding: 0;
+        }
+
+        .key-points li {
+            padding: 1rem;
+            margin-bottom: 0.8rem;
+            background: white;
+            border-radius: 12px;
+            border-left: 4px solid var(--cardio-red);
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+        }
+
+        .key-points li:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .key-points li::before {
+            content: '✓';
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background: var(--cardio-red);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 24px;
+            margin-right: 1rem;
+            font-weight: bold;
+        }
+
+        .exercise-box {
+            background: linear-gradient(135deg, var(--cardio-blue), var(--deep-navy));
+            color: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            margin: 2rem 0;
+        }
+
+        .exercise-box h4 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .exercise-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--cardio-red);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .exercise-content {
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            margin-top: 1.5rem;
+        }
+
+        .exercise-input {
+            width: 100%;
+            min-height: 150px;
+            padding: 1rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--text-dark);
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            margin-top: 1rem;
+            resize: vertical;
+        }
+
+        .exercise-input:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            background: white;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Outfit', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--cardio-teal), var(--cardio-blue));
+            color: white;
+            box-shadow: 0 5px 20px rgba(0, 163, 163, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 163, 163, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--cardio-red);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: var(--cardio-crimson);
+            transform: translateY(-3px);
+        }
+
+        .quiz-container {
+            background: var(--light-gray);
+            padding: 2rem;
+            border-radius: 16px;
+            margin: 2rem 0;
+        }
+
+        .quiz-question {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--deep-navy);
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-options {
+            list-style: none;
+        }
+
+        .quiz-option {
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            background: white;
+            border-radius: 12px;
+            border: 2px solid var(--medium-gray);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--cardio-teal);
+            transform: translateX(5px);
+        }
+
+        .quiz-option.selected {
+            border-color: var(--cardio-teal);
+            background: rgba(0, 163, 163, 0.1);
+        }
+
+        .quiz-option.correct {
+            border-color: var(--success-green);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .quiz-option.incorrect {
+            border-color: var(--cardio-red);
+            background: rgba(227, 30, 36, 0.1);
+        }
+
+        .feedback {
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 1.5rem;
+            font-weight: 500;
+        }
+
+        .feedback.success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 2px solid var(--success-green);
+            color: var(--success-green);
+        }
+
+        .feedback.info {
+            background: rgba(0, 163, 163, 0.1);
+            border: 2px solid var(--cardio-teal);
+            color: var(--primary-blue);
+        }
+
+        .completion-certificate {
+            background: linear-gradient(135deg, var(--cardio-blue), var(--deep-navy));
+            color: white;
+            padding: 4rem;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 3rem;
+            box-shadow: var(--hover-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .completion-certificate::before {
+            content: '★';
+            position: absolute;
+            font-size: 15rem;
+            opacity: 0.05;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .certificate-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .certificate-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .certificate-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .certificate-content p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .action-plan {
+            background: white;
+            border: 3px dashed var(--cardio-teal);
+            padding: 2rem;
+            border-radius: 16px;
+            margin: 2rem 0;
+        }
+
+        .action-plan h4 {
+            font-size: 1.3rem;
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+        }
+
+        .action-item {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 1rem;
+            align-items: center;
+            padding: 1rem;
+            background: var(--light-gray);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .action-checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--cardio-teal);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .action-checkbox.checked {
+            background: var(--success-green);
+            border-color: var(--success-green);
+        }
+
+        .action-checkbox.checked::after {
+            content: '✓';
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .tips-box {
+            background: linear-gradient(135deg, rgba(227, 30, 36, 0.1), rgba(196, 30, 58, 0.1));
+            border-left: 5px solid var(--cardio-red);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+        }
+
+        .tips-box h5 {
+            color: var(--cardio-red);
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .resource-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 2px solid var(--medium-gray);
+            transition: all 0.3s ease;
+        }
+
+        .resource-card:hover {
+            border-color: var(--cardio-teal);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .resource-card h5 {
+            color: var(--primary-blue);
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .resource-card p {
+            color: var(--text-medium);
+            font-size: 0.95rem;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+            margin: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--cardio-teal), var(--cardio-red));
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -3rem;
+            top: 1.5rem;
+            width: 16px;
+            height: 16px;
+            background: var(--cardio-teal);
+            border: 3px solid white;
+            border-radius: 50%;
+            box-shadow: 0 0 0 3px var(--cardio-teal);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .module {
+                padding: 2rem;
+            }
+
+            .progress-bar {
+                margin: 1rem 0;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <svg class="logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Heart shape with ECG wave -->
+                    <defs>
+                        <linearGradient id="heartGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#E31E24;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#C41E3A;stop-opacity:1" />
+                        </linearGradient>
+                        <linearGradient id="aiGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#0066CC;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#00A3A3;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    
+                    <!-- Heart outline -->
+                    <path d="M50 85 C50 85, 20 60, 20 40 C20 25, 30 20, 40 25 C45 28, 50 35, 50 35 C50 35, 55 28, 60 25 C70 20, 80 25, 80 40 C80 60, 50 85, 50 85 Z" 
+                          fill="url(#heartGradient)" stroke="none"/>
+                    
+                    <!-- ECG wave line through heart -->
+                    <path d="M 15 45 L 30 45 L 35 35 L 40 55 L 45 45 L 50 45 L 53 38 L 56 52 L 60 45 L 70 45 L 85 45" 
+                          fill="none" stroke="url(#aiGradient)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    
+                    <!-- AI circuit nodes -->
+                    <circle cx="35" cy="45" r="3" fill="#0066CC"/>
+                    <circle cx="50" cy="45" r="3" fill="#0066CC"/>
+                    <circle cx="65" cy="45" r="3" fill="#00A3A3"/>
+                </svg>
+                <div class="logo-text">
+                    <span style="color: var(--cardio-red);">Cardio</span>
+                    <span class="logo-accent">AI</span>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text"><span id="progressPercent">0</span>% Complete</div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Leadership Training Program</h1>
+                <p class="subtitle">Master the competencies to lead AI-driven innovation in cardiovascular healthcare</p>
+                
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">Core Modules</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">15</div>
+                        <div class="stat-label">Interactive Exercises</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">25</div>
+                        <div class="stat-label">Knowledge Checks</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">8-10</div>
+                        <div class="stat-label">Hours</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODULE 1: Strategic Vision -->
+        <div class="module" data-module="1">
+            <div class="module-header" onclick="toggleModule(1)">
+                <div class="module-title-section">
+                    <div class="module-number">Module 01</div>
+                    <h2 class="module-title">Strategic Vision & Innovation</h2>
+                    <div class="module-duration">⏱ 90 minutes • 3 exercises • 5 knowledge checks</div>
+                </div>
+                <div class="module-toggle">+</div>
+            </div>
+            
+            <div class="module-content">
+                <section class="section">
+                    <h3 class="section-title">
+                        <span class="section-icon">📊</span>
+                        Understanding Strategic Leadership in Healthcare AI
+                    </h3>
+                    
+                    <div class="content-block">
+                        <h4>The AI Healthcare Landscape</h4>
+                        <p>The convergence of artificial intelligence and cardiovascular care represents one of the most transformative shifts in medical history. As a leader at Cardio AI, you must understand how to position your organization at the forefront of this revolution while maintaining focus on patient outcomes and clinical value.</p>
+                        
+                        <p><strong>Key Market Dynamics:</strong></p>
+                        <ul class="key-points">
+                            <li>The global AI in healthcare market is projected to reach $188 billion by 2030, with cardiovascular applications leading adoption</li>
+                            <li>Hospital systems are increasingly demanding AI solutions that integrate seamlessly with existing clinical workflows</li>
+                            <li>Regulatory pathways are evolving rapidly, creating both opportunities and challenges for market entry</li>
+                            <li>Competition is intensifying from both established medical device companies and AI-native startups</li>
+                        </ul>
+                    </div>
+
+                    <div class="content-block">
+                        <h4>From Technology to Clinical Value</h4>
+                        <p>The most critical skill for healthcare AI leaders is the ability to translate technical capabilities into compelling clinical value propositions. This requires understanding both the technical performance of algorithms and the real-world needs of clinicians and patients.</p>
+                        
+                        <div class="tips-box">
+                            <h5>💡 Strategic Insight</h5>
+                            <p>Remember: Clinicians don't buy AI technology—they buy solutions to their most pressing problems. Your strategic vision must always start with understanding those problems deeply.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="exercise-box">
+                    <h4>
+                        <span class="exercise-icon">✍️</span>
+                        Exercise 1.1: Crafting Your Strategic Vision
+                    </h4>
+                    <p style="opacity: 0.9; margin-bottom: 1rem;">Develop a 2-year strategic vision statement for Cardio AI that addresses market trends, clinical needs, and competitive positioning.</p>
+                    
+                    <div class="exercise-content">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Your Strategic Vision Statement:</label>
+                        <textarea class="exercise-input" placeholder="Consider: What market opportunities will you pursue? What clinical problems will you solve? How will you differentiate from competitors? What capabilities must you build?"></textarea>
+                        <button class="btn btn-primary" style="margin-top: 1rem;" onclick="saveExercise('1.1')">💾 Save Response</button>
+                    </div>
+                </div>
+
+                <section class="section">
+                    <h3 class="section-title">
+                        <span class="section-icon">🚀</span>
+                        Building an Innovation Culture
+                    </h3>
+                    
+                    <div class="content-block">
+                        <h4>The Innovation Mindset</h4>
+                        <p>Creating a culture where innovation thrives requires intentional leadership. It's not enough to encourage creativity—you must create structures, processes, and incentives that support calculated risk-taking and rapid experimentation.</p>
+                        
+                        <ul class="key-points">
+                            <li>Establish dedicated innovation time (e.g., 20% time for exploratory projects)</li>
+                            <li>Create psychological safety where failure is seen as learning</li>
+                            <li>Implement rapid prototyping processes with clear go/no-go decision points</li>
+                            <li>Balance incremental improvements with breakthrough innovation</li>
+                            <li>Connect innovation efforts directly to strategic objectives</li>
+                        </ul>
+                    </div>
+
+                    <div class="action-plan">
+                        <h4>30-Day Innovation Action Plan</h4>
+                        <div class="action-item">
+                            <div class="action-checkbox" onclick="toggleCheck(this)"></div>
+                            <span>Schedule innovation workshops with cross-functional teams</span>
+                            <span style="color: var(--text-medium); font-size: 0.9rem;">Week 1</span>
+                        </div>
+                        <div class="action-item">
+                            <div class="action-checkbox" onclick="toggleCheck(this)"></div>
+                            <span>Launch an "Innovation Challenge" for new AI application ideas</span>
+                            <span style="color: var(--text-medium); font-size: 0.9rem;">Week 2</span>
+                        </div>
+                        <div class="action-item">
+                            <div class="action-checkbox" onclick="toggleCheck(this)"></div>
+                            <span>Establish rapid prototyping process with 2-week sprint cycles</span>
+                            <span style="color: var(--text-medium); font-size: 0.9rem;">Week 3</span>
+                        </div>
+                        <div class="action-item">
+                            <div class="action-checkbox" onclick="toggleCheck(this)"></div>
+                            <span>Create innovation metrics dashboard and review cadence</span>
+                            <span style="color: var(--text-medium); font-size: 0.9rem;">Week 4</span>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="quiz-container">
+                    <div class="quiz-question">Knowledge Check 1.1: Which factor is MOST critical when translating AI capabilities into clinical value?</div>
+                    <ul class="quiz-options">
+                        <li class="quiz-option" onclick="checkAnswer(this, false)">The technical accuracy of the algorithm</li>
+                        <li class="quiz-option" onclick="checkAnswer(this, false)">The speed of processing medical images</li>
+                        <li class="quiz-option" onclick="checkAnswer(this, true)">Understanding the real-world workflow and decision-making needs of clinicians</li>
+                        <li class="quiz-option" onclick="checkAnswer(this, false)">The size of the training dataset</li>
+                    </ul>
+                    <div class="feedback info" style="display: none;"></div>
+                </div>
+
+                <div class="quiz-container">
+                    <div class="quiz-question">Knowledge Check 1.2: What is the primary purpose of creating psychological safety in an innovation culture?</div>
+                    <ul class="quiz-options">
+                        <li class="quiz-option" onclick="checkAnswer(this, false)">To reduce employee turnover</li>
+                        <li class="quiz-option" onclick="checkAnswer(this, true)">To enable calculated risk-taking and learning from failures</li>
+                        <li class="quiz-option" onclick="checkAnswer(this, false)">To eliminate all project failures</li>
+                        <li class="quiz-option" onclick="checkAnswer(this, false)">To reduce management oversight</li>
+                    </ul>
+                    <div class="feedback info" style="display: none;"></div>
+                </div>
+
+                <div class="exercise-box">
+                    <h4>
+                        <span class="exercise-icon">🎯</span>
+                        Exercise 1.2: Competitive Analysis Framework
+                    </h4>
+                    <p style="opacity: 0.9; margin-bottom: 1rem;">Analyze three competitors in the cardiovascular AI space and identify opportunities for differentiation.</p>
+                    
+                    <div class="exercise-content">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Competitive Analysis & Differentiation Strategy:</label>
+                        <textarea class="exercise-input" placeholder="For each competitor, analyze: (1) Their core technology/offering, (2) Target market segments, (3) Strengths and weaknesses, (4) Where Cardio AI can differentiate"></textarea>
+                        <button class="btn btn-primary" style="margin-top: 1rem;" onclick="saveExercise('1.2')">💾 Save Analysis</button>
+                    </div>
+                </div>
+
+                <button class="btn btn-secondary" onclick="completeModule(1)" style="margin-top: 2rem; width: 100%;">Complete Module 1 ✓</button>
+            </div>
+        </div>
+
+        <!-- MODULE 2: Technical & Clinical Fluency -->
+        <div class="module" data-module="2">
+            <div class="module-header" onclick="toggleModule(2)">
+                <div class="module-title-section">
+                    <div class="module-number">Module 02</div>
+                    <h2 class="module-title">Technical & Clinical Fluency</h2>
+                    <div class="module-duration">⏱ 120 minutes • 4 exercises • 6 knowledge checks</div>
+                </div>
+                <div class="module-toggle">+</div>
+            </div>
+            
+            <div class="module-content">
+                <section class="section">
+                    <h3 class="section-title">
+                        <span class="section-icon">🧠</span>
+                        AI/ML Fundamentals for Healthcare Leaders
+                    </h3>
+                    
+                    <div class="content-block">
+                        <h4>Essential AI Concepts</h4>
+                        <p>While you don't need to code algorithms, you must understand how AI systems work well enough to make informed strategic and operational decisions. This knowledge enables you to evaluate solutions, communicate with technical teams, and identify opportunities for innovation.</p>
+                        
+                        <ul class="key-points">
+                            <li><strong>Supervised Learning:</strong> Training models on labeled data (e.g., images marked as "normal" or "disease present"). Most current medical AI uses this approach.</li>
+                            <li><strong>Deep Learning:</strong> Neural networks with multiple layers that can identify complex patterns in medical images, ECGs, and other data.</li>
+                            <li><strong>Model Performance Metrics:</strong> Sensitivity, specificity, AUC-ROC, precision-recall curves—understanding these is crucial for clinical validation.</li>
+                            <li><strong>Training vs. Inference:</strong> Training requires massive compute and data; inference (clinical use) needs speed and reliability.</li>
+                            <li><strong>Generalization:</strong> Does the model perform well on data from different hospitals, demographics, and imaging equipment?</li>
+                        </ul>
+                    </div>
+
+                    <div class="content-block">
+                        <h4>Common AI Pitfalls in Healthcare</h4>
+                        <p>Understanding what can go wrong helps you lead more effectively and ask the right questions:</p>
+                        
+                        <div class="tips-box">
+                            <h5>⚠️ Critical Awareness</h5>
+                            <p><strong>Overfitting:</strong> Model performs great on training data but fails in real clinical settings. Always demand external validation.</p>
+                            <p><strong>Bias:</strong> If training data lacks diversity, the AI may perform poorly for certain patient populations.</p>
+                            <p><strong>Black Box Problem:</strong> When clinicians can't understand why AI made a recommendation, they won't trust or use it.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="quiz-container">
+                    <div class="quiz-question">Knowledge Check 2.1: Why is external validation critical for medical AI systems?</div>
+                    <ul class="quiz-options">
+                        <li class="quiz-option" onclick="checkAnswer(this, false)">It's required by all regulatory agencies</li>
+                        <li class="quiz-option" onclick="checkAnswer(this, true)">To ensure the model generalizes to real-world clinical settings beyond the training data</li>
+                        <li class="quiz-option" onclick="checkAnswer(this, false)">To improve marketing credibility</li>
+                        <li class="quiz-option" onclick="checkAnswer(this, false)">To reduce training time</li>
+                    </ul>
+                    <div class="feedback info" style="display: none;"></div>
+                </div>
+
+                <section class="section">
+                    <h3 class="section-title">
+                        <span class="section-icon">🏥</span>
+                        Understanding Clinical Workflows
+                    </h3>
+                    
+                    <div class="content-block">
+                        <h4>The Cardiology Care Pathway</h4>
+                        <p>Effective AI solutions must integrate seamlessly into clinical workflows. Understanding the cardiology care pathway is essential:</p>
+                        
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <strong>1. Initial Assessment</strong>
+                                <p>Patient presents with symptoms or during routine screening. Time pressure: 15-30 minutes per patient.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <strong>2. Diagnostic Testing</strong>
+                                <p>ECG, echocardiogram, CT, MRI, or catheterization. Results may take hours to days depending on urgency and radiologist availability.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <strong>3. Diagnosis & Risk Stratification</strong>
+                                <p>Cardiologist reviews all data and determines disease severity and urgency. This is where AI can provide significant value.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <strong>4. Treatment Planning</strong>
+                                <p>Selecting optimal interventions based on patient-specific factors, guidelines, and evidence.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <strong>5. Monitoring & Follow-up</strong>
+                                <p>Ongoing assessment of treatment efficacy and disease progression. AI can help identify subtle changes early.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tips-box">
+                        <h5>💡 Integration Insight</h5>
+                        <p>The best AI solutions don't create new steps in the workflow—they augment existing steps, making them faster, more accurate, or more confident without adding burden.</p>
+                    </div>
+                </section>
+
+                <div class="exercise-box">
+                    <h4>
+                        <span class="exercise-icon">🔍</span>
+                        Exercise 2.1: Workflow Integration Analysis
+                    </h4>
+                    <p style="opacity: 0.9; margin-bottom: 1rem;">Choose one Cardio AI product and map exactly where and how it integrates into the clinical workflow.</p>
+                    
+                    <div class="exercise-content">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Product & Workflow Integration Map:</label>
+                        <textarea class="exercise-input" placeholder="Describe: (1) Which product/algorithm, (2) At what point in the care pathway does it provide value, (3) Who uses it (cardiologist, radiologist, tech), (4) What action does it enable or accelerate, (5) What are the integration challenges"></textarea>
+                        <button class="btn btn-primary" style="margin-top: 1rem;" onclick="saveExercise('2.1')">💾 Save Analysis</button>
+                    </div>
+                </div>
+
+                <section class="section">
+                    <h3 class="section-title">
+                        <span class="section-icon">⚖️</span>
+                        Regulatory Landscape Navigation
+                    </h3>
+                    
+                    <div class="content-block">
+                        <h4>FDA Pathway for AI/ML Medical Devices</h4>
+                        <p>Understanding the regulatory environment is crucial for strategic planning and go-to-market execution:</p>
+                        
+                        <ul class="key-points">
+                            <li><strong>510(k) Clearance:</strong> Demonstrate substantial equivalence to an existing device. Fastest path but requires a predicate device.</li>
+                            <li><strong>De Novo Classification:</strong> For novel AI applications without a predicate. More rigorous but establishes a new device class.</li>
+                            <li><strong>PMA (Premarket Approval):</strong> Most stringent pathway, required for high-risk devices. Involves clinical trials.</li>
+                            <li><strong>Software as a Medical Device (SaMD):</strong> Most AI/ML tools fall into this category. FDA guidance continues to evolve.</li>
+                            <li><strong>Continuous Learning Systems:</strong> FDA is developing frameworks for AI that improves over time—this is cutting edge.</li>
+                        </ul>
+                    </div>
+
+                    <div class="content-block">
+                        <h4>International Regulatory Considerations</h4>
+                        <ul class="key-points">
+                            <li><strong>CE Mark (Europe):</strong> Required for EU market access. Medical Device Regulation (MDR) has stricter requirements since 2021.</li>
+                            <li><strong>PMDA (Japan):</strong> Increasingly important market with growing AI adoption in healthcare.</li>
+                            <li><strong>NMPA (China):</strong> Complex pathway but massive market opportunity. Often requires China-specific clinical data.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <div class="quiz-container">
+                    <div class="quiz-question">Knowledge Check 2.2: What is the key challenge with "continuous learning" AI systems from a regulatory perspective?</div>
+                    <ul class="quiz-options">
+                        <li class="quiz-option" onclick="checkAnswer(this, false)">They require more computational power</li>
+                        <li class="quiz-option" onclick="checkAnswer(this, true)">The model changes over time, potentially requiring re-validation to ensure safety and efficacy</li>
+                        <li class="quiz-option" onclick="checkAnswer(this, false)">They are more expensive to develop</li>
+                        <li class="quiz-option" onclick="checkAnswer(this, false)">They cannot be used in clinical settings</li>
+                    </ul>
+                    <div class="feedback info" style="display: none;"></div>
+                </div>
+
+                <div class="exercise-box">
+                    <h4>
+                        <span class="exercise-icon">📋</span>
+                        Exercise 2.2: Regulatory Strategy Development
+                    </h4>
+                    <p style="opacity: 0.9; margin-bottom: 1rem;">Develop a regulatory approval strategy for a new AI algorithm that predicts heart failure risk from echocardiograms.</p>
+                    
+                    <div class="exercise-content">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Your Regulatory Strategy:</label>
+                        <textarea class="exercise-input" placeholder="Address: (1) Which regulatory pathway would you choose and why, (2) What clinical validation would be needed, (3) Estimated timeline and budget considerations, (4) Key risks and mitigation strategies, (5) International expansion approach"></textarea>
+                        <button class="btn btn-primary" style="margin-top: 1rem;" onclick="saveExercise('2.2')">💾 Save Strategy</button>
+                    </div>
+                </div>
+
+                <button class="btn btn-secondary" onclick="completeModule(2)" style="margin-top: 2rem; width: 100%;">Complete Module 2 ✓</button>
+            </div>
+        </div>
+
+        <!-- MODULE 3: People Leadership -->
+        <div class="module" data-module="3">
+            <div class="module-header" onclick="toggleModule(3)">
+                <div class="module-title-section">
+                    <div class="module-number">Module 03</div>
+                    <h2 class="module-title">People Leadership & Talent Development</h2>
+                    <div class="module-duration">⏱ 100 minutes • 3 exercises • 5 knowledge checks</div>
+                </div>
+                <div class="module-toggle">+</div>
+            </div>
+            
+            <div class="module-content">
+                <section class="section">
+                    <h3 class="section-title">
+                        <span class="section-icon">👥</span>
+                        Building High-Performing Cross-Functional Teams
+                    </h3>
+                    
+                    <div class="content-block">
+                        <h4>The Unique Challenge of Healthcare AI Teams</h4>
+                        <p>Leading at Cardio AI requires orchestrating diverse teams that include ML engineers, clinicians, regulatory specialists, product managers, and sales professionals. Each brings different mental models, vocabularies, and priorities. Your job is to create shared understanding and aligned action.</p>
+                        
+                        <ul class="key-points">
+                            <li><strong>Engineers</strong> think in algorithms, data, and metrics. They value technical elegance and performance optimization.</li>
+                            <li><strong>Clinicians</strong> think in patient outcomes, workflows, and clinical evidence. They prioritize safety and usability.</li>
+                            <li><strong>Regulatory specialists</strong> think in compliance, risk management, and documentation. They focus on what can go wrong.</li>
+                            <li><strong>Business teams</strong> think in market size, revenue, and competitive positioning. They drive commercial success.</li>
+                        </ul>
+                        
+                        <div class="tips-box">
+                            <h5>💡 Leadership Practice</h5>
+                            <p>Create a "translation layer" in team meetings: when engineers discuss technical performance, explicitly connect it to clinical impact. When clinicians describe workflow problems, translate them into engineering requirements.</p>
+                        </div>
+                    </div>
+
+                    <div class="content-block">
+                        <h4>Team Formation Best Practices</h4>
+                        <p>Research shows that team performance depends less on individual brilliance and more on how team members interact:</p>
+                        
+                        <ul class="key-points">
+                            <li>Ensure every team has clinical input from day one—not just as reviewers but as co-creators</li>
+                            <li>Establish shared goals that transcend functional boundaries (e.g., "reduce time to diagnosis by 30%")</li>
+                            <li>Create regular touchpoints where different functions share their perspectives (weekly "clinical-technical syncs")</li>
+                            <li>Celebrate wins that required cross-functional collaboration</li>
+                            <li>Address conflict directly and early—functional tension is natural but shouldn't become toxic</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <div class="exercise-box">
+                    <h4>
+                        <span class="exercise-icon">🎭</span>
+                        Exercise 3.1: Cross-Functional Conflict Resolution
+                    </h4>
+                    <p style="opacity: 0.9; margin-bottom: 1rem;">Scenario: Your lead ML engineer wants to delay a product launch by 3 months to improve algorithm accuracy from 92% to 95%. Your VP of Sales says the current version is "good enough" and market timing is critical. How do you resolve this?</p>
+                    
+                    <div class="exercise-content">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Your Resolution Approach:</label>
+                        <textarea class="exercise-input" placeholder="Describe: (1) How you would frame the conversation, (2) What questions you would ask each party, (3) What data/information you would gather, (4) How you would make the decision, (5) How you would communicate the outcome to maintain team cohesion"></textarea>
+                        <button class="btn btn-primary" style="margin-top: 1rem;" onclick="saveExercise('3.1')">💾 Save Response</button>
+                    </div>
+                </div>
+
+                <section class="section">
+                    <h3 class="section-title">
+                        <span class="section-icon">🌱</span>
+                        Coaching and Developing Your Team
+                    </h3>
+                    
+                    <div class="content-block">
+                        <h4>The Growth Mindset Leader</h4>
+                        <p>Great leaders don't just manage—they develop. In a fast-moving field like healthcare AI, continuous learning is essential for everyone, including you.</p>
+                        
+                        <ul class="key-points">
+                            <li>Conduct monthly 1-on-1 development conversations separate from performance reviews</li>
+                            <li>Create individualized development plans that align personal growth with organizational needs</li>
+                            <li>Provide stretch assignments that build new capabilities</li>
+                            <li>Give specific, actionable feedback—both positive reinforcement and constructive critique</li>
+                            <li>Model learning yourself: share what you're reading, courses you're taking, mistakes you've made</li>
+                        </ul>
+                    </div>
+
+                    <div class="content-block">
+                        <h4>Effective Feedback Framework</h4>
+                        <p>Use the SBI model for delivering feedback:</p>
+                        
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <strong>Situation</strong>
+                                <p>Describe the specific situation where the behavior occurred. "In yesterday's client presentation..."</p>
+                            </div>
+                            <div class="timeline-item">
+                                <strong>Behavior</strong>
+                                <p>Describe the observable behavior, not your interpretation. "You responded to the technical question before our clinical advisor could answer..."</p>
+                            </div>
+                            <div class="timeline-item">
+                                <strong>Impact</strong>
+                                <p>Explain the impact of the behavior. "This sent a message that we're more focused on technology than clinical needs, which contradicts our value proposition."</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="quiz-container">
+                    <div class="quiz-question">Knowledge Check 3.1: What is the primary purpose of separating development conversations from performance reviews?</div>
+                    <ul class="quiz-options">
+                        <li class="quiz-option" onclick="checkAnswer(this, false)">To reduce the manager's workload</li>
+                        <li class="quiz-option" onclick="checkAnswer(this, true)">To create psychological safety for discussing growth opportunities and mistakes without fear of compensation impact</li>
+                        <li class="quiz-option" onclick="checkAnswer(this, false)">To comply with HR requirements</li>
+                        <li class="quiz-option" onclick="checkAnswer(this, false)">To have more frequent conversations</li>
+                    </ul>
+                    <div class="feedback info" style="display: none;"></div>
+                </div>
+
+                <section class="section">
+                    <h3 class="section-title">
+                        <span class="section-icon">🤝</span>
+                        Creating Inclusive and Diverse Teams
+                    </h3>
+                    
+                    <div class="content-block">
+                        <h4>Why Diversity Matters in Healthcare AI</h4>
+                        <p>Diversity isn't just about fairness—it's a business imperative for healthcare AI:</p>
+                        
+                        <ul class="key-points">
+                            <li><strong>Algorithmic Bias:</strong> Homogeneous teams are less likely to identify bias in training data or model performance across different populations</li>
+                            <li><strong>Market Understanding:</strong> Diverse teams better understand diverse patient populations and clinical settings</li>
+                            <li><strong>Innovation:</strong> Cognitive diversity leads to more creative problem-solving and breakthrough thinking</li>
+                            <li><strong>Talent:</strong> Top candidates, especially from underrepresented groups, seek inclusive workplaces</li>
+                        </ul>
+                        
+                        <div class="tips-box">
+                            <h5>⚠️ Unconscious Bias Alert</h5>
+                            <p>Watch for these common biases in hiring and development: Affinity bias (favoring people like you), Confirmation bias (seeking info that confirms your first impression), Halo/Horns effect (one trait colors overall assessment).</p>
+                        </div>
+                    </div>
+
+                    <div class="content-block">
+                        <h4>Practical Inclusion Strategies</h4>
+                        <ul class="key-points">
+                            <li>Ensure every meeting has clear objectives and all voices are heard—use techniques like round-robin contributions</li>
+                            <li>Challenge ideas, not people—create norms where vigorous debate is encouraged but personal attacks are not tolerated</li>
+                            <li>Recognize and interrupt microaggressions when they occur</li>
+                            <li>Create mentorship and sponsorship programs, especially for underrepresented team members</li>
+                            <li>Regularly audit promotion and compensation data for equity</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <div class="exercise-box">
+                    <h4>
+                        <span class="exercise-icon">🔍</span>
+                        Exercise 3.2: Inclusive Leadership Self-Assessment
+                    </h4>
+                    <p style="opacity: 0.9; margin-bottom: 1rem;">Reflect on your own leadership behaviors and identify areas for growth in creating inclusive teams.</p>
+                    
+                    <div class="exercise-content">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Self-Assessment & Growth Plan:</label>
+                        <textarea class="exercise-input" placeholder="Consider: (1) How diverse is your current team? (2) In meetings, who speaks most/least? (3) Have you interrupted or spoken over anyone? Who? (4) Do you have mentees from underrepresented groups? (5) What specific actions will you take in the next 30 days to be more inclusive?"></textarea>
+                        <button class="btn btn-primary" style="margin-top: 1rem;" onclick="saveExercise('3.2')">💾 Save Assessment</button>
+                    </div>
+                </div>
+
+                <button class="btn btn-secondary" onclick="completeModule(3)" style="margin-top: 2rem; width: 100%;">Complete Module 3 ✓</button>
+            </div>
+        </div>
+
+        <!-- MODULE 4: Ethical AI Leadership -->
+        <div class="module" data-module="4">
+            <div class="module-header" onclick="toggleModule(4)">
+                <div class="module-title-section">
+                    <div class="module-number">Module 04</div>
+                    <h2 class="module-title">Ethical AI & Patient-Centered Leadership</h2>
+                    <div class="module-duration">⏱ 110 minutes • 4 exercises • 6 knowledge checks</div>
+                </div>
+                <div class="module-toggle">+</div>
+            </div>
+            
+            <div class="module-content">
+                <section class="section">
+                    <h3 class="section-title">
+                        <span class="section-icon">⚖️</span>
+                        Principles of Responsible AI in Healthcare
+                    </h3>
+                    
+                    <div class="content-block">
+                        <h4>The Ethical Imperative</h4>
+                        <p>As a healthcare AI leader, you carry profound responsibility. Your decisions directly impact patient lives. Ethical leadership means consistently prioritizing patient safety and wellbeing over speed, convenience, or profit.</p>
+                        
+                        <ul class="key-points">
+                            <li><strong>Beneficence:</strong> AI should improve patient outcomes, not just optimize business metrics</li>
+                            <li><strong>Non-maleficence:</strong> Do no harm—understand failure modes and implement safety guardrails</li>
+                            <li><strong>Autonomy:</strong> Respect patient and clinician decision-making; AI should inform, not dictate</li>
+                            <li><strong>Justice:</strong> Ensure equitable access and performance across all patient populations</li>
+                            <li><strong>Transparency:</strong> Be open about how AI works, its limitations, and its decision-making basis</li>
+                        </ul>
+                        
+                        <div class="tips-box">
+                            <h5>💭 Ethical Framework</h5>
+                            <p>Before any major decision, ask: "If this decision were on the front page of a major newspaper, would I be proud? Would my family be proud? Would patients be glad we made this choice?"</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h3 class="section-title">
+                        <span class="section-icon">🎯</span>
+                        Algorithmic Bias and Health Equity
+                    </h3>
+                    
+                    <div class="content-block">
+                        <h4>Understanding Bias in Medical AI</h4>
+                        <p>AI systems can perpetuate and even amplify existing healthcare disparities if we're not vigilant. As a leader, you must ensure your team actively works to identify and mitigate bias.</p>
+                        
+                        <ul class="key-points">
+                            <li><strong>Data Bias:</strong> If training data over-represents certain populations (e.g., white males), the AI may perform poorly for others</li>
+                            <li><strong>Label Bias:</strong> Historical diagnoses may reflect biased human decision-making that the AI then learns</li>
+                            <li><strong>Deployment Bias:</strong> Even unbiased AI can worsen disparities if deployed unequally across healthcare settings</li>
+                            <li><strong>Interaction Bias:</strong> Clinicians may trust AI differently based on patient characteristics</li>
+                        </ul>
+                    </div>
+
+                    <div class="content-block">
+                        <h4>Real-World Example: Pulse Oximetry Bias</h4>
+                        <p>Recent research revealed that pulse oximeters, a fundamental medical device, are less accurate for patients with darker skin tones. This led to missed diagnoses of hypoxemia in Black patients during COVID-19. The implications for AI systems that use pulse oximetry data are profound.</p>
+                        
+                        <div class="tips-box">
+                            <h5>🔍 Due Diligence Questions</h5>
+                            <p>For every AI system, ask: (1) What populations are represented in training data? (2) Have we tested performance across race, ethnicity, sex, age? (3) Are there documented performance disparities? (4) What is our plan to address them?</p>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="quiz-container">
+                    <div class="quiz-question">Knowledge Check 4.1: Which form of bias occurs when AI learns from historically biased medical decisions?</div>
+                    <ul class="quiz-options">
+                        <li class="quiz-option" onclick="checkAnswer(this, false)">Data bias</li>
+                        <li class="quiz-option" onclick="checkAnswer(this, true)">Label bias</li>
+                        <li class="quiz-option" onclick="checkAnswer(this, false)">Deployment bias</li>
+                        <li class="quiz-option" onclick="checkAnswer(this, false)">Interaction bias</li>
+                    </ul>
+                    <div class="feedback info" style="display: none;"></div>
+                </div>
+
+                <div class="exercise-box">
+                    <h4>
+                        <span class="exercise-icon">📊</span>
+                        Exercise 4.1: Bias Mitigation Strategy
+                    </h4>
+                    <p style="opacity: 0.9; margin-bottom: 1rem;">Your team has developed an AI algorithm for detecting atrial fibrillation from ECGs. Initial testing shows 95% sensitivity for white patients but only 87% for Black patients. Develop a comprehensive response plan.</p>
+                    
+                    <div class="exercise-content">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Your Bias Mitigation Plan:</label>
+                        <textarea class="exercise-input" placeholder="Address: (1) Immediate actions to understand the disparity, (2) Whether to delay launch and why, (3) Data collection or algorithm modification strategies, (4) Communication plan (internal and external), (5) Long-term monitoring and improvement approach"></textarea>
+                        <button class="btn btn-primary" style="margin-top: 1rem;" onclick="saveExercise('4.1')">💾 Save Plan</button>
+                    </div>
+                </div>
+
+                <section class="section">
+                    <h3 class="section-title">
+                        <span class="section-icon">🛡️</span>
+                        Patient Safety and Clinical Validation
+                    </h3>
+                    
+                    <div class="content-block">
+                        <h4>The Safety-First Mindset</h4>
+                        <p>In software, "move fast and break things" might be acceptable. In healthcare, breaking things means harming patients. Your leadership must establish a culture where patient safety is non-negotiable.</p>
+                        
+                        <ul class="key-points">
+                            <li>Implement rigorous pre-deployment testing including prospective clinical validation</li>
+                            <li>Create clear protocols for monitoring AI performance in real-world use</li>
+                            <li>Establish mechanisms for clinicians to report concerns or errors</li>
+                            <li>Have predefined thresholds for when to pause or pull back an AI system</li>
+                            <li>Conduct regular safety audits and learn from near-misses</li>
+                            <li>Maintain transparency with regulatory bodies about adverse events</li>
+                        </ul>
+                    </div>
+
+                    <div class="content-block">
+                        <h4>Clinical Validation Framework</h4>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <strong>Phase 1: Retrospective Validation</strong>
+                                <p>Test on historical data from multiple sites. Establishes baseline performance.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <strong>Phase 2: Shadow Mode</strong>
+                                <p>AI runs alongside clinicians without influencing decisions. Allows real-world performance assessment.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <strong>Phase 3: Pilot Deployment</strong>
+                                <p>Limited clinical use with intensive monitoring and clinician feedback collection.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <strong>Phase 4: Full Deployment</strong>
+                                <p>Broader rollout with ongoing surveillance and continuous improvement.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="quiz-container">
+                    <div class="quiz-question">Knowledge Check 4.2: What is the primary purpose of "shadow mode" in clinical validation?</div>
+                    <ul class="quiz-options">
+                        <li class="quiz-option" onclick="checkAnswer(this, false)">To hide the AI from regulators during testing</li>
+                        <li class="quiz-option" onclick="checkAnswer(this, true)">To assess real-world AI performance without affecting patient care, allowing comparison to clinician decisions</li>
+                        <li class="quiz-option" onclick="checkAnswer(this, false)">To reduce deployment costs</li>
+                        <li class="quiz-option" onclick="checkAnswer(this, false)">To train clinicians on the AI system</li>
+                    </ul>
+                    <div class="feedback info" style="display: none;"></div>
+                </div>
+
+                <div class="exercise-box">
+                    <h4>
+                        <span class="exercise-icon">🚨</span>
+                        Exercise 4.2: Safety Incident Response
+                    </h4>
+                    <p style="opacity: 0.9; margin-bottom: 1rem;">Scenario: A clinician reports that your AI system failed to flag a critical finding in an echocardiogram, and the patient later experienced a serious cardiac event. This is the first such report. How do you respond?</p>
+                    
+                    <div class="exercise-content">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Your Incident Response:</label>
+                        <textarea class="exercise-input" placeholder="Outline: (1) Immediate investigative steps, (2) Communication plan (patient, clinical team, leadership, regulators), (3) Risk assessment (is this an isolated incident or systemic?), (4) Decision criteria for continuing vs. pausing deployment, (5) Long-term corrective actions, (6) Lessons learned and process improvements"></textarea>
+                        <button class="btn btn-primary" style="margin-top: 1rem;" onclick="saveExercise('4.2')">💾 Save Response</button>
+                    </div>
+                </div>
+
+                <section class="section">
+                    <h3 class="section-title">
+                        <span class="section-icon">🤖</span>
+                        Explainability and Clinician Trust
+                    </h3>
+                    
+                    <div class="content-block">
+                        <h4>The Black Box Problem</h4>
+                        <p>Deep learning models are often "black boxes"—they make predictions without human-interpretable reasoning. This creates challenges for clinical adoption:</p>
+                        
+                        <ul class="key-points">
+                            <li>Clinicians are trained to understand their reasoning and may distrust opaque systems</li>
+                            <li>Legal and ethical responsibility still rests with the clinician, who needs to defend their decisions</li>
+                            <li>Debugging and improvement require understanding when and why the AI fails</li>
+                            <li>Patients have a right to understand decisions that affect their care</li>
+                        </ul>
+                    </div>
+
+                    <div class="content-block">
+                        <h4>Strategies for Explainability</h4>
+                        <ul class="key-points">
+                            <li><strong>Attention Maps:</strong> Show which parts of an image the AI focused on</li>
+                            <li><strong>Feature Importance:</strong> Highlight which clinical variables most influenced the prediction</li>
+                            <li><strong>Similar Cases:</strong> Show past cases with similar findings and outcomes</li>
+                            <li><strong>Confidence Scores:</strong> Communicate uncertainty clearly</li>
+                            <li><strong>Plain Language Explanations:</strong> Translate AI outputs into clinical language</li>
+                        </ul>
+                        
+                        <div class="tips-box">
+                            <h5>💡 Trust-Building Practice</h5>
+                            <p>Design AI interfaces to support—not replace—clinical judgment. Frame outputs as "Here's what I found, what do you think?" rather than "Here's the answer."</p>
+                        </div>
+                    </div>
+                </section>
+
+                <button class="btn btn-secondary" onclick="completeModule(4)" style="margin-top: 2rem; width: 100%;">Complete Module 4 ✓</button>
+            </div>
+        </div>
+
+        <!-- MODULE 5: Change Management -->
+        <div class="module" data-module="5">
+            <div class="module-header" onclick="toggleModule(5)">
+                <div class="module-title-section">
+                    <div class="module-number">Module 05</div>
+                    <h2 class="module-title">Change Management & Organizational Agility</h2>
+                    <div class="module-duration">⏱ 90 minutes • 3 exercises • 5 knowledge checks</div>
+                </div>
+                <div class="module-toggle">+</div>
+            </div>
+            
+            <div class="module-content">
+                <section class="section">
+                    <h3 class="section-title">
+                        <span class="section-icon">🔄</span>
+                        Leading Transformational Change
+                    </h3>
+                    
+                    <div class="content-block">
+                        <h4>Why Healthcare AI Adoption is Hard</h4>
+                        <p>Implementing AI in healthcare isn't just a technology project—it's organizational transformation. Clinicians must change workflows they've used for decades. Hospital administrators must invest in new infrastructure. Regulators must adapt policies. Your role as a leader is to navigate this complexity.</p>
+                        
+                        <ul class="key-points">
+                            <li><strong>Clinical Resistance:</strong> "I've been practicing for 20 years—why do I need AI to tell me how to do my job?"</li>
+                            <li><strong>Trust Deficit:</strong> Healthcare has seen many failed technology implementations. Skepticism is earned.</li>
+                            <li><strong>Workflow Disruption:</strong> Even small changes can have big impacts in time-pressured clinical environments</li>
+                            <li><strong>Economic Uncertainty:</strong> ROI may not be immediately clear, especially for early adopters</li>
+                            <li><strong>Change Fatigue:</strong> Healthcare workers, especially post-COVID, are exhausted</li>
+                        </ul>
+                    </div>
+
+                    <div class="content-block">
+                        <h4>Kotter's 8-Step Change Model (Adapted for Healthcare AI)</h4>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <strong>1. Create Urgency</strong>
+                                <p>Show clinical leaders the gap between current outcomes and what's possible with AI. Use data and stories.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <strong>2. Build a Guiding Coalition</strong>
+                                <p>Recruit influential clinicians, administrators, and technical leaders as champions.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <strong>3. Form a Strategic Vision</strong>
+                                <p>Paint a compelling picture of AI-augmented care—better outcomes, reduced burnout, more time with patients.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <strong>4. Enlist a Volunteer Army</strong>
+                                <p>Find early adopters who will try the AI and become peer advocates.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <strong>5. Enable Action by Removing Barriers</strong>
+                                <p>Make AI easy to use. Provide training. Address workflow concerns. Fix technical issues quickly.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <strong>6. Generate Short-Term Wins</strong>
+                                <p>Celebrate early successes. Share stories of how AI helped specific patients.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <strong>7. Sustain Acceleration</strong>
+                                <p>Keep the momentum going. Expand to new departments. Add new AI capabilities.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <strong>8. Institute Change</strong>
+                                <p>Make AI part of standard practice. Update protocols, training, and evaluation criteria.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="exercise-box">
+                    <h4>
+                        <span class="exercise-icon">🎯</span>
+                        Exercise 5.1: Change Strategy Development
+                    </h4>
+                    <p style="opacity: 0.9; margin-bottom: 1rem;">You're implementing Cardio AI's software in a large hospital system. The initial pilot went well, but rolling out to the remaining 15 hospitals faces resistance. Develop your change management strategy.</p>
+                    
+                    <div class="exercise-content">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Your Change Management Plan:</label>
+                        <textarea class="exercise-input" placeholder="Apply Kotter's model: (1) How will you create urgency? (2) Who should be in your guiding coalition? (3) What's your vision statement? (4) How will you identify and support early adopters? (5) What barriers need removing? (6) What are your quick wins? (7) How will you maintain momentum?"></textarea>
+                        <button class="btn btn-primary" style="margin-top: 1rem;" onclick="saveExercise('5.1')">💾 Save Strategy</button>
+                    </div>
+                </div>
+
+                <section class="section">
+                    <h3 class="section-title">
+                        <span class="section-icon">🤝</span>
+                        Stakeholder Management and Coalition Building
+                    </h3>
+                    
+                    <div class="content-block">
+                        <h4>Mapping Your Stakeholders</h4>
+                        <p>Different stakeholders have different concerns, motivations, and influence. Effective leaders tailor their approach accordingly:</p>
+                        
+                        <div class="resources-grid">
+                            <div class="resource-card">
+                                <h5>Clinician Champions</h5>
+                                <p><strong>Concerns:</strong> Patient safety, workflow integration, clinical evidence</p>
+                                <p><strong>Motivation:</strong> Better patient outcomes, professional recognition</p>
+                                <p><strong>Strategy:</strong> Involve early in development, showcase clinical impact</p>
+                            </div>
+                            <div class="resource-card">
+                                <h5>Hospital Administrators</h5>
+                                <p><strong>Concerns:</strong> Cost, liability, operational disruption</p>
+                                <p><strong>Motivation:</strong> Competitive advantage, efficiency, quality metrics</p>
+                                <p><strong>Strategy:</strong> Present clear ROI, risk mitigation plans</p>
+                            </div>
+                            <div class="resource-card">
+                                <h5>IT Leadership</h5>
+                                <p><strong>Concerns:</strong> Security, integration, support burden</p>
+                                <p><strong>Motivation:</strong> Modern infrastructure, innovation reputation</p>
+                                <p><strong>Strategy:</strong> Provide clear technical documentation, integration support</p>
+                            </div>
+                            <div class="resource-card">
+                                <h5>Regulatory/Compliance</h5>
+                                <p><strong>Concerns:</strong> Legal liability, compliance documentation</p>
+                                <p><strong>Motivation:</strong> Risk mitigation, regulatory alignment</p>
+                                <p><strong>Strategy:</strong> Comprehensive documentation, proactive communication</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tips-box">
+                        <h5>💡 Influence Mapping</h5>
+                        <p>Create a 2x2 matrix: High/Low Power vs. High/Low Interest. This tells you where to focus your energy: (1) High Power, High Interest = Key Players (manage closely), (2) High Power, Low Interest = Keep Satisfied, (3) Low Power, High Interest = Keep Informed, (4) Low Power, Low Interest = Monitor</p>
+                    </div>
+                </section>
+
+                <div class="quiz-container">
+                    <div class="quiz-question">Knowledge Check 5.1: In stakeholder management, what is the best strategy for "High Power, Low Interest" stakeholders?</div>
+                    <ul class="quiz-options">
+                        <li class="quiz-option" onclick="checkAnswer(this, false)">Manage closely with frequent engagement</li>
+                        <li class="quiz-option" onclick="checkAnswer(this, true)">Keep satisfied with periodic updates, don't overwhelm with details</li>
+                        <li class="quiz-option" onclick="checkAnswer(this, false)">Just monitor, minimal engagement needed</li>
+                        <li class="quiz-option" onclick="checkAnswer(this, false)">Keep informed with regular communications</li>
+                    </ul>
+                    <div class="feedback info" style="display: none;"></div>
+                </div>
+
+                <section class="section">
+                    <h3 class="section-title">
+                        <span class="section-icon">⚡</span>
+                        Adaptive Leadership in Uncertainty
+                    </h3>
+                    
+                    <div class="content-block">
+                        <h4>Leading When You Don't Have All the Answers</h4>
+                        <p>Healthcare AI is evolving rapidly. Regulations change. Technology advances. Competitive dynamics shift. Leaders who pretend to have all the answers lose credibility. Instead, embrace adaptive leadership:</p>
+                        
+                        <ul class="key-points">
+                            <li>Be transparent about uncertainty: "Here's what we know, what we don't know, and how we'll figure it out"</li>
+                            <li>Encourage experimentation: Create space for trying new approaches and learning from failures</li>
+                            <li>Seek diverse perspectives: The best insights often come from unexpected places</li>
+                            <li>Make reversible decisions quickly: For decisions that can be undone, move fast and adjust</li>
+                            <li>Go slow on irreversible decisions: For one-way doors, take time to gather information</li>
+                        </ul>
+                    </div>
+
+                    <div class="content-block">
+                        <h4>The VUCA Framework</h4>
+                        <p>Understanding the type of challenge you face helps you choose the right leadership response:</p>
+                        
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <strong>Volatility</strong>
+                                <p>Unstable, rapid change. Response: Build in slack and flexibility.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <strong>Uncertainty</strong>
+                                <p>Lack of predictability. Response: Gather information, run experiments.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <strong>Complexity</strong>
+                                <p>Many interconnected variables. Response: Consult experts, use systems thinking.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <strong>Ambiguity</strong>
+                                <p>Unclear cause-and-effect. Response: Test hypotheses, learn as you go.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="exercise-box">
+                    <h4>
+                        <span class="exercise-icon">🎲</span>
+                        Exercise 5.2: Adaptive Leadership Scenario
+                    </h4>
+                    <p style="opacity: 0.9; margin-bottom: 1rem;">Scenario: A competitor just announced an AI product similar to yours but with claimed superior performance. Your team is demoralized. Customer calls are coming in asking about the comparison. You don't yet have data to confirm or refute the competitor's claims. What do you do?</p>
+                    
+                    <div class="exercise-content">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Your Adaptive Response:</label>
+                        <textarea class="exercise-input" placeholder="Address: (1) Immediate team communication, (2) What you'd say to customers, (3) Information gathering plan, (4) How you'd make decisions with incomplete information, (5) How you'd use this challenge to strengthen your team and product"></textarea>
+                        <button class="btn btn-primary" style="margin-top: 1rem;" onclick="saveExercise('5.2')">💾 Save Response</button>
+                    </div>
+                </div>
+
+                <section class="section">
+                    <h3 class="section-title">
+                        <span class="section-icon">📈</span>
+                        Measuring and Sustaining Change
+                    </h3>
+                    
+                    <div class="content-block">
+                        <h4>What Gets Measured Gets Done</h4>
+                        <p>Define clear metrics for successful AI adoption and track them religiously:</p>
+                        
+                        <ul class="key-points">
+                            <li><strong>Usage Metrics:</strong> System login rates, number of cases processed, feature utilization</li>
+                            <li><strong>Clinical Outcomes:</strong> Diagnostic accuracy, time to diagnosis, patient outcomes</li>
+                            <li><strong>Efficiency Metrics:</strong> Reading time per case, workflow throughput, cost savings</li>
+                            <li><strong>User Satisfaction:</strong> NPS scores, qualitative feedback, retention rates</li>
+                            <li><strong>Safety Metrics:</strong> Error rates, adverse events, near-misses</li>
+                        </ul>
+                        
+                        <div class="tips-box">
+                            <h5>📊 Dashboard Best Practice</h5>
+                            <p>Create a real-time dashboard visible to all stakeholders. Transparency builds trust. Include both successes and challenges. Show trends over time, not just snapshots.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <button class="btn btn-secondary" onclick="completeModule(5)" style="margin-top: 2rem; width: 100%;">Complete Module 5 ✓</button>
+            </div>
+        </div>
+
+        <!-- Completion Certificate -->
+        <div class="completion-certificate" id="certificate" style="display: none;">
+            <div class="certificate-content">
+                <div class="certificate-icon">🏆</div>
+                <h2>Congratulations!</h2>
+                <p>You have successfully completed the Cardio AI Leadership Training Program</p>
+                <p style="margin-top: 2rem; font-size: 1.1rem;">You've developed critical competencies in:</p>
+                <div style="margin: 2rem 0; text-align: left; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="padding: 0.5rem 0;">✓ Strategic Vision & Innovation</li>
+                        <li style="padding: 0.5rem 0;">✓ Technical & Clinical Fluency</li>
+                        <li style="padding: 0.5rem 0;">✓ People Leadership & Talent Development</li>
+                        <li style="padding: 0.5rem 0;">✓ Ethical AI & Patient-Centered Leadership</li>
+                        <li style="padding: 0.5rem 0;">✓ Change Management & Organizational Agility</li>
+                    </ul>
+                </div>
+                <button class="btn btn-primary" onclick="window.print()" style="margin-top: 2rem;">🖨️ Print Certificate</button>
+                <button class="btn btn-secondary" onclick="location.reload()" style="margin-top: 1rem;">🔄 Review Training</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let completedModules = new Set();
+        let exerciseResponses = {};
+
+        function toggleModule(moduleNum) {
+            const module = document.querySelector(`[data-module="${moduleNum}"]`);
+            const content = module.querySelector('.module-content');
+            const toggle = module.querySelector('.module-toggle');
+            
+            content.classList.toggle('active');
+            toggle.textContent = content.classList.contains('active') ? '−' : '+';
+            
+            // Scroll to module
+            if (content.classList.contains('active')) {
+                setTimeout(() => {
+                    module.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 100);
+            }
+        }
+
+        function toggleCheck(element) {
+            element.classList.toggle('checked');
+        }
+
+        function checkAnswer(option, isCorrect) {
+            const container = option.closest('.quiz-container');
+            const options = container.querySelectorAll('.quiz-option');
+            const feedback = container.querySelector('.feedback');
+            
+            // Remove previous selections
+            options.forEach(opt => {
+                opt.classList.remove('selected', 'correct', 'incorrect');
+                opt.style.pointerEvents = 'none';
+            });
+            
+            // Mark selected option
+            option.classList.add('selected');
+            if (isCorrect) {
+                option.classList.add('correct');
+                feedback.className = 'feedback success';
+                feedback.textContent = '✓ Correct! Well done.';
+            } else {
+                option.classList.add('incorrect');
+                feedback.className = 'feedback info';
+                feedback.textContent = '✗ Not quite. Review the material and consider the clinical implications.';
+                // Highlight correct answer
+                options.forEach(opt => {
+                    if (opt.onclick.toString().includes('true')) {
+                        opt.classList.add('correct');
+                    }
+                });
+            }
+            
+            feedback.style.display = 'block';
+        }
+
+        function saveExercise(exerciseId) {
+            const module = event.target.closest('.module');
+            const textarea = event.target.closest('.exercise-content').querySelector('textarea');
+            exerciseResponses[exerciseId] = textarea.value;
+            
+            // Show success message
+            const btn = event.target;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '✓ Saved!';
+            btn.style.background = 'var(--success-green)';
+            
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.style.background = '';
+            }, 2000);
+        }
+
+        function completeModule(moduleNum) {
+            completedModules.add(moduleNum);
+            updateProgress();
+            
+            // Show success message
+            const btn = event.target;
+            btn.innerHTML = '✓ Module Complete!';
+            btn.style.background = 'var(--success-green)';
+            btn.disabled = true;
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Check if all modules completed
+            if (completedModules.size === 5) {
+                setTimeout(() => {
+                    document.getElementById('certificate').style.display = 'block';
+                    document.getElementById('certificate').scrollIntoView({ behavior: 'smooth' });
+                }, 1000);
+            }
+        }
+
+        function updateProgress() {
+            const progress = (completedModules.size / 5) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressPercent').textContent = Math.round(progress);
+        }
+
+        // Auto-save exercise responses to localStorage
+        document.addEventListener('input', (e) => {
+            if (e.target.classList.contains('exercise-input')) {
+                const exerciseBox = e.target.closest('.exercise-box');
+                const exerciseId = exerciseBox.querySelector('h4').textContent;
+                localStorage.setItem('exercise_' + exerciseId, e.target.value);
+            }
+        });
+
+        // Load saved responses on page load
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.exercise-input').forEach(textarea => {
+                const exerciseBox = textarea.closest('.exercise-box');
+                const exerciseId = exerciseBox.querySelector('h4').textContent;
+                const saved = localStorage.getItem('exercise_' + exerciseId);
+                if (saved) {
+                    textarea.value = saved;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
